@@ -3,7 +3,7 @@ const { exec } = require("child_process");
 
 const app = express();
 
-const SECRET = "12345"; // Change this to your own secret key
+const SECRET = process.env.SECRET || "12345"; // Set SECRET via environment in production
 
 function checkKey(req, res, next) {
     if (req.query.key !== SECRET) {
@@ -99,10 +99,10 @@ app.get("/shutdown", checkKey, (req, res) => {
     res.send("Shutting Down Laptop...");
 });
 
-app.listen(3000, "0.0.0.0", () => {
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, "0.0.0.0", () => {
     console.log("==================================");
     console.log(" Remote Control Server Running");
-    console.log(" IP: 192.168.217.202");
-    console.log(" Port: 3000");
+    console.log(` Port: ${PORT}`);
     console.log("==================================");
 });
